@@ -130,8 +130,10 @@ jobs:
       - name: Run automated tests
         run: |
           python -m pytest \
-            --cov=ingestion \
-            --cov=processing \
+            --cov=ingestion.batch \
+            --cov=ingestion.generators \
+            --cov=processing.transformations \
+            --cov=processing.validation \
             --cov=configs \
             --cov=storage \
             --cov-report=term-missing \

@@ -67,3 +67,6 @@ Thumbs.db
 
 # Docker runtime data
 docker-data/
+
+# Generated Spark workloads
+data/workloads/

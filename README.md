@@ -932,3 +932,45 @@ one milestone at a time.
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,100:2563EB&height=100&section=footer" width="100%" />
 
 </div>
+
+
+<!-- STAGE8-SPARK-START -->
+
+## Distributed Processing - Apache Spark
+
+DataFlow Nexus implements distributed Bronze-Silver-Gold
+medallion processing using Apache Spark 3.5.5, PySpark,
+MinIO, Docker and Snappy-compressed Parquet.
+
+### Verified Engineering Results
+
+| Metric | Result |
+|---|---:|
+| Source workload | 1154412 records |
+| Distributed Spark workers | 2 |
+| Data quality checks | 81 |
+| Data quality violations | 0 |
+| Silver round-trip verification | Passed |
+| Gold analytical datasets | 9 |
+| Gold analytical records | 31181 |
+| Financial reconciliation checks | 27 passed |
+| Performance experiments | 13 |
+| Bronze-to-Silver storage reduction | 52.2148% |
+| Repeated-query caching speedup | 4.24x |
+| Full-scan compaction latency reduction | 64.07% |
+| Broadcast join latency reduction | 43.45% |
+| Peak sampled container memory | 2950 MiB |
+| Unit tests passed | 280 |
+| Distributed integration tests passed | 47 |
+| Total tests passed | 327 |
+
+Performance results are specific to the tested synthetic
+local workload and hardware configuration.
+
+### Technical Documentation
+
+- [Spark architecture and implementation](docs/stage-08-apache-spark.md)
+- [Consolidated benchmark evidence](docs/benchmarks/stage8_summary.json)
+- [Regression test evidence](docs/benchmarks/stage8_test_summary.json)
+
+<!-- STAGE8-SPARK-END -->

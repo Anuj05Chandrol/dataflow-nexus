@@ -1,0 +1,743 @@
+{
+    "status": "passed",
+    "benchmark_id": "20261216T161420Z-cb5331d8",
+    "workload": "ecommerce-1m",
+    "run_id": "20261216T141426Z-ce0bdd90",
+    "source_manifest": "s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/manifest.json",
+    "source_records": 1154412,
+    "benchmark_order_records": 250000,
+    "spark_version": "3.5.5",
+    "master": "spark://spark-master:7077",
+    "repeats_per_configuration": 3,
+    "warmups_per_configuration": 1,
+    "timing_metric": "median",
+    "selected_year": 2023,
+    "selected_month": 1,
+    "total_experiments": 13,
+    "comparable_experiments": 12,
+    "improved_experiments": 8,
+    "regressed_experiments": 3,
+    "approximately_equal_experiments": 1,
+    "all_results_verified": true,
+    "fastest_observed_shuffle_partitions": 4,
+    "shuffle_timings": {
+        "2": {
+            "runs": 3,
+            "samples_seconds": [
+                0.252439,
+                0.25397,
+                0.251737
+            ],
+            "median_seconds": 0.252439,
+            "minimum_seconds": 0.251737,
+            "maximum_seconds": 0.25397,
+            "result": [
+                {
+                    "products": 5000,
+                    "units": 1249109,
+                    "value": "9756696125.33",
+                    "maximum_units": 347
+                }
+            ],
+            "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(units#2936L), sum(value#2938), max(units#2936L)], output=[products#2944L, units#2946L, value#2948, maximum_units#2950L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3812]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#2936L), partial_sum(value#2938), partial_max(units#2936L)], output=[count#2963L, sum#2964L, sum#2965, isEmpty#2966, max#2967L])\n      +- *(2) HashAggregate(keys=[product_id#2919L], functions=[sum(quantity#2920), sum(line_total#2922)], output=[units#2936L, value#2938])\n         +- Exchange hashpartitioning(product_id#2919L, 2), ENSURE_REQUIREMENTS, [plan_id=3807]\n            +- *(1) HashAggregate(keys=[product_id#2919L], functions=[partial_sum(quantity#2920), partial_sum(line_total#2922)], output=[product_id#2919L, sum#2971L, sum#2972, isEmpty#2973])\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [product_id#2919L,quantity#2920,line_total#2922] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+        },
+        "4": {
+            "runs": 3,
+            "samples_seconds": [
+                0.263184,
+                0.243814,
+                0.250612
+            ],
+            "median_seconds": 0.250612,
+            "minimum_seconds": 0.243814,
+            "maximum_seconds": 0.263184,
+            "result": [
+                {
+                    "products": 5000,
+                    "units": 1249109,
+                    "value": "9756696125.33",
+                    "maximum_units": 347
+                }
+            ],
+            "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(units#3216L), sum(value#3218), max(units#3216L)], output=[products#3224L, units#3226L, value#3228, maximum_units#3230L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4044]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#3216L), partial_sum(value#3218), partial_max(units#3216L)], output=[count#3243L, sum#3244L, sum#3245, isEmpty#3246, max#3247L])\n      +- *(2) HashAggregate(keys=[product_id#3199L], functions=[sum(quantity#3200), sum(line_total#3202)], output=[units#3216L, value#3218])\n         +- Exchange hashpartitioning(product_id#3199L, 4), ENSURE_REQUIREMENTS, [plan_id=4039]\n            +- *(1) HashAggregate(keys=[product_id#3199L], functions=[partial_sum(quantity#3200), partial_sum(line_total#3202)], output=[product_id#3199L, sum#3251L, sum#3252, isEmpty#3253])\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [product_id#3199L,quantity#3200,line_total#3202] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+        },
+        "8": {
+            "runs": 3,
+            "samples_seconds": [
+                0.279975,
+                0.279043,
+                0.263339
+            ],
+            "median_seconds": 0.279043,
+            "minimum_seconds": 0.263339,
+            "maximum_seconds": 0.279975,
+            "result": [
+                {
+                    "products": 5000,
+                    "units": 1249109,
+                    "value": "9756696125.33",
+                    "maximum_units": 347
+                }
+            ],
+            "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(units#3496L), sum(value#3498), max(units#3496L)], output=[products#3504L, units#3506L, value#3508, maximum_units#3510L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4276]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#3496L), partial_sum(value#3498), partial_max(units#3496L)], output=[count#3523L, sum#3524L, sum#3525, isEmpty#3526, max#3527L])\n      +- *(2) HashAggregate(keys=[product_id#3479L], functions=[sum(quantity#3480), sum(line_total#3482)], output=[units#3496L, value#3498])\n         +- Exchange hashpartitioning(product_id#3479L, 8), ENSURE_REQUIREMENTS, [plan_id=4271]\n            +- *(1) HashAggregate(keys=[product_id#3479L], functions=[partial_sum(quantity#3480), partial_sum(line_total#3482)], output=[product_id#3479L, sum#3531L, sum#3532, isEmpty#3533])\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [product_id#3479L,quantity#3480,line_total#3482] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+        },
+        "16": {
+            "runs": 3,
+            "samples_seconds": [
+                0.320558,
+                0.322537,
+                0.342009
+            ],
+            "median_seconds": 0.322537,
+            "minimum_seconds": 0.320558,
+            "maximum_seconds": 0.342009,
+            "result": [
+                {
+                    "products": 5000,
+                    "units": 1249109,
+                    "value": "9756696125.33",
+                    "maximum_units": 347
+                }
+            ],
+            "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(units#3776L), sum(value#3778), max(units#3776L)], output=[products#3784L, units#3786L, value#3788, maximum_units#3790L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4508]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#3776L), partial_sum(value#3778), partial_max(units#3776L)], output=[count#3803L, sum#3804L, sum#3805, isEmpty#3806, max#3807L])\n      +- *(2) HashAggregate(keys=[product_id#3759L], functions=[sum(quantity#3760), sum(line_total#3762)], output=[units#3776L, value#3778])\n         +- Exchange hashpartitioning(product_id#3759L, 16), ENSURE_REQUIREMENTS, [plan_id=4503]\n            +- *(1) HashAggregate(keys=[product_id#3759L], functions=[partial_sum(quantity#3760), partial_sum(line_total#3762)], output=[product_id#3759L, sum#3811L, sum#3812, isEmpty#3813])\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [product_id#3759L,quantity#3760,line_total#3762] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+        }
+    },
+    "layouts": {
+        "monthly": {
+            "destination": "s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/orders",
+            "partition_columns": [
+                "order_year",
+                "order_month"
+            ],
+            "records": 250000,
+            "parquet_bytes": 6097209,
+            "parquet_files": 36
+        },
+        "unpartitioned": {
+            "destination": "s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T161420Z-cb5331d8/orders_unpartitioned",
+            "partition_columns": [],
+            "requested_partitions": 2,
+            "write_seconds": 2.8051,
+            "records": 250000,
+            "missing_records": 0,
+            "extra_records": 0,
+            "roundtrip_verified": true,
+            "parquet_bytes": 6219739,
+            "parquet_files": 2
+        },
+        "yearly": {
+            "destination": "s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T161420Z-cb5331d8/orders_yearly",
+            "partition_columns": [
+                "order_year"
+            ],
+            "requested_partitions": 3,
+            "write_seconds": 1.405,
+            "records": 250000,
+            "missing_records": 0,
+            "extra_records": 0,
+            "roundtrip_verified": true,
+            "parquet_bytes": 5986127,
+            "parquet_files": 3
+        }
+    },
+    "experiments": {
+        "monthly_partition_pruning": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.18056,
+                    0.163814,
+                    0.16661
+                ],
+                "median_seconds": 0.16661,
+                "minimum_seconds": 0.163814,
+                "maximum_seconds": 0.18056,
+                "result": [
+                    {
+                        "records": 6134,
+                        "order_value": "240888103.35",
+                        "order_id_checksum": 775595893
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#439), sum(order_id#435L)], output=[records#453L, order_value#455, order_id_checksum#457L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1158]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#439), partial_sum(order_id#435L)], output=[count#473L, sum#474, isEmpty#475, sum#476L])\n            +- *(1) Project [order_id#435L, total_amount#439]\n               +- *(1) Filter (((isnotnull(order_year#441) AND isnotnull(order_month#442)) AND (order_year#441 = 2023)) AND (order_month#442 = 1))\n                  +- *(1) ColumnarToRow\n                     +- FileScan parquet [order_id#435L,total_amount#439,order_year#441,order_month#442] Batched: true, DataFilters: [isnotnull(order_year#441), isnotnull(order_month#442), (order_year#441 = 2023), (order_month#442..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [IsNotNull(order_year), IsNotNull(order_month), EqualTo(order_year,2023), EqualTo(order_month,1)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2),order_year:int,order_month:int>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#439), sum(order_id#435L)], output=[records#453L, order_value#455, order_id_checksum#457L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1137]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#439), partial_sum(order_id#435L)], output=[count#473L, sum#474, isEmpty#475, sum#476L])\n         +- Project [order_id#435L, total_amount#439]\n            +- Filter (((isnotnull(order_year#441) AND isnotnull(order_month#442)) AND (order_year#441 = 2023)) AND (order_month#442 = 1))\n               +- FileScan parquet [order_id#435L,total_amount#439,order_year#441,order_month#442] Batched: true, DataFilters: [isnotnull(order_year#441), isnotnull(order_month#442), (order_year#441 = 2023), (order_month#442..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [IsNotNull(order_year), IsNotNull(order_month), EqualTo(order_year,2023), EqualTo(order_month,1)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2),order_year:int,order_month:int>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.256341,
+                    0.212808,
+                    0.228076
+                ],
+                "median_seconds": 0.228076,
+                "minimum_seconds": 0.212808,
+                "maximum_seconds": 0.256341,
+                "result": [
+                    {
+                        "records": 6134,
+                        "order_value": "240888103.35",
+                        "order_id_checksum": 775595893
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#631), sum(order_id#627L)], output=[records#645L, order_value#647, order_id_checksum#649L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1340]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#631), partial_sum(order_id#627L)], output=[count#665L, sum#666, isEmpty#667, sum#668L])\n            +- *(1) Project [order_id#627L, total_amount#631]\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [order_id#627L,total_amount#631,order_year#633,order_month#634] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [isnotnull(order_year#633), isnotnull(order_month#634), (order_year#633 = 2023), (order_month#634..., PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#631), sum(order_id#627L)], output=[records#645L, order_value#647, order_id_checksum#649L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1323]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#631), partial_sum(order_id#627L)], output=[count#665L, sum#666, isEmpty#667, sum#668L])\n         +- Project [order_id#627L, total_amount#631]\n            +- FileScan parquet [order_id#627L,total_amount#631,order_year#633,order_month#634] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [isnotnull(order_year#633), isnotnull(order_month#634), (order_year#633 = 2023), (order_month#634..., PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n"
+            },
+            "speedup": 0.7305,
+            "time_reduction_percent": -36.8921,
+            "faster": false,
+            "result_verified": true,
+            "classification": "regressed"
+        },
+        "yearly_partition_pruning": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.18056,
+                    0.163814,
+                    0.16661
+                ],
+                "median_seconds": 0.16661,
+                "minimum_seconds": 0.163814,
+                "maximum_seconds": 0.18056,
+                "result": [
+                    {
+                        "records": 6134,
+                        "order_value": "240888103.35",
+                        "order_id_checksum": 775595893
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#439), sum(order_id#435L)], output=[records#453L, order_value#455, order_id_checksum#457L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1158]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#439), partial_sum(order_id#435L)], output=[count#473L, sum#474, isEmpty#475, sum#476L])\n            +- *(1) Project [order_id#435L, total_amount#439]\n               +- *(1) Filter (((isnotnull(order_year#441) AND isnotnull(order_month#442)) AND (order_year#441 = 2023)) AND (order_month#442 = 1))\n                  +- *(1) ColumnarToRow\n                     +- FileScan parquet [order_id#435L,total_amount#439,order_year#441,order_month#442] Batched: true, DataFilters: [isnotnull(order_year#441), isnotnull(order_month#442), (order_year#441 = 2023), (order_month#442..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [IsNotNull(order_year), IsNotNull(order_month), EqualTo(order_year,2023), EqualTo(order_month,1)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2),order_year:int,order_month:int>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#439), sum(order_id#435L)], output=[records#453L, order_value#455, order_id_checksum#457L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1137]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#439), partial_sum(order_id#435L)], output=[count#473L, sum#474, isEmpty#475, sum#476L])\n         +- Project [order_id#435L, total_amount#439]\n            +- Filter (((isnotnull(order_year#441) AND isnotnull(order_month#442)) AND (order_year#441 = 2023)) AND (order_month#442 = 1))\n               +- FileScan parquet [order_id#435L,total_amount#439,order_year#441,order_month#442] Batched: true, DataFilters: [isnotnull(order_year#441), isnotnull(order_month#442), (order_year#441 = 2023), (order_month#442..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [IsNotNull(order_year), IsNotNull(order_month), EqualTo(order_year,2023), EqualTo(order_month,1)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2),order_year:int,order_month:int>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.170662,
+                    0.190225,
+                    0.171046
+                ],
+                "median_seconds": 0.171046,
+                "minimum_seconds": 0.170662,
+                "maximum_seconds": 0.190225,
+                "result": [
+                    {
+                        "records": 6134,
+                        "order_value": "240888103.35",
+                        "order_id_checksum": 775595893
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#823), sum(order_id#819L)], output=[records#837L, order_value#839, order_id_checksum#841L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1550]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#823), partial_sum(order_id#819L)], output=[count#857L, sum#858, isEmpty#859, sum#860L])\n            +- *(1) Project [order_id#819L, total_amount#823]\n               +- *(1) Filter (isnotnull(order_month#825) AND (order_month#825 = 1))\n                  +- *(1) ColumnarToRow\n                     +- FileScan parquet [order_id#819L,total_amount#823,order_month#825,order_year#826] Batched: true, DataFilters: [isnotnull(order_month#825), (order_month#825 = 1)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [isnotnull(order_year#826), (order_year#826 = 2023)], PushedFilters: [IsNotNull(order_month), EqualTo(order_month,1)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2),order_month:int>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#823), sum(order_id#819L)], output=[records#837L, order_value#839, order_id_checksum#841L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1529]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#823), partial_sum(order_id#819L)], output=[count#857L, sum#858, isEmpty#859, sum#860L])\n         +- Project [order_id#819L, total_amount#823]\n            +- Filter (isnotnull(order_month#825) AND (order_month#825 = 1))\n               +- FileScan parquet [order_id#819L,total_amount#823,order_month#825,order_year#826] Batched: true, DataFilters: [isnotnull(order_month#825), (order_month#825 = 1)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [isnotnull(order_year#826), (order_year#826 = 2023)], PushedFilters: [IsNotNull(order_month), EqualTo(order_month,1)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2),order_month:int>\n"
+            },
+            "speedup": 0.9741,
+            "time_reduction_percent": -2.6625,
+            "faster": false,
+            "result_verified": true,
+            "classification": "approximately_equal"
+        },
+        "monthly_vs_yearly_filter": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.256341,
+                    0.212808,
+                    0.228076
+                ],
+                "median_seconds": 0.228076,
+                "minimum_seconds": 0.212808,
+                "maximum_seconds": 0.256341,
+                "result": [
+                    {
+                        "records": 6134,
+                        "order_value": "240888103.35",
+                        "order_id_checksum": 775595893
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#631), sum(order_id#627L)], output=[records#645L, order_value#647, order_id_checksum#649L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1340]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#631), partial_sum(order_id#627L)], output=[count#665L, sum#666, isEmpty#667, sum#668L])\n            +- *(1) Project [order_id#627L, total_amount#631]\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [order_id#627L,total_amount#631,order_year#633,order_month#634] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [isnotnull(order_year#633), isnotnull(order_month#634), (order_year#633 = 2023), (order_month#634..., PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#631), sum(order_id#627L)], output=[records#645L, order_value#647, order_id_checksum#649L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1323]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#631), partial_sum(order_id#627L)], output=[count#665L, sum#666, isEmpty#667, sum#668L])\n         +- Project [order_id#627L, total_amount#631]\n            +- FileScan parquet [order_id#627L,total_amount#631,order_year#633,order_month#634] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [isnotnull(order_year#633), isnotnull(order_month#634), (order_year#633 = 2023), (order_month#634..., PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.170662,
+                    0.190225,
+                    0.171046
+                ],
+                "median_seconds": 0.171046,
+                "minimum_seconds": 0.170662,
+                "maximum_seconds": 0.190225,
+                "result": [
+                    {
+                        "records": 6134,
+                        "order_value": "240888103.35",
+                        "order_id_checksum": 775595893
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#823), sum(order_id#819L)], output=[records#837L, order_value#839, order_id_checksum#841L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1550]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#823), partial_sum(order_id#819L)], output=[count#857L, sum#858, isEmpty#859, sum#860L])\n            +- *(1) Project [order_id#819L, total_amount#823]\n               +- *(1) Filter (isnotnull(order_month#825) AND (order_month#825 = 1))\n                  +- *(1) ColumnarToRow\n                     +- FileScan parquet [order_id#819L,total_amount#823,order_month#825,order_year#826] Batched: true, DataFilters: [isnotnull(order_month#825), (order_month#825 = 1)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [isnotnull(order_year#826), (order_year#826 = 2023)], PushedFilters: [IsNotNull(order_month), EqualTo(order_month,1)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2),order_month:int>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#823), sum(order_id#819L)], output=[records#837L, order_value#839, order_id_checksum#841L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1529]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#823), partial_sum(order_id#819L)], output=[count#857L, sum#858, isEmpty#859, sum#860L])\n         +- Project [order_id#819L, total_amount#823]\n            +- Filter (isnotnull(order_month#825) AND (order_month#825 = 1))\n               +- FileScan parquet [order_id#819L,total_amount#823,order_month#825,order_year#826] Batched: true, DataFilters: [isnotnull(order_month#825), (order_month#825 = 1)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [isnotnull(order_year#826), (order_year#826 = 2023)], PushedFilters: [IsNotNull(order_month), EqualTo(order_month,1)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2),order_month:int>\n"
+            },
+            "speedup": 1.3334,
+            "time_reduction_percent": 25.0048,
+            "faster": true,
+            "result_verified": true,
+            "classification": "improved"
+        },
+        "unpartitioned_compaction": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.463996,
+                    0.397811,
+                    0.405043
+                ],
+                "median_seconds": 0.405043,
+                "minimum_seconds": 0.397811,
+                "maximum_seconds": 0.463996,
+                "result": [
+                    {
+                        "records": 250000,
+                        "order_value": "9756696125.33",
+                        "order_id_checksum": 31250125000
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#1015), sum(order_id#1011L)], output=[records#1028L, order_value#1030, order_id_checksum#1032L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1732]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1015), partial_sum(order_id#1011L)], output=[count#1049L, sum#1050, isEmpty#1051, sum#1052L])\n            +- *(1) Project [order_id#1011L, total_amount#1015]\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [order_id#1011L,total_amount#1015,order_year#1017,order_month#1018] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#1015), sum(order_id#1011L)], output=[records#1028L, order_value#1030, order_id_checksum#1032L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1715]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1015), partial_sum(order_id#1011L)], output=[count#1049L, sum#1050, isEmpty#1051, sum#1052L])\n         +- Project [order_id#1011L, total_amount#1015]\n            +- FileScan parquet [order_id#1011L,total_amount#1015,order_year#1017,order_month#1018] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.163818,
+                    0.139828,
+                    0.145526
+                ],
+                "median_seconds": 0.145526,
+                "minimum_seconds": 0.139828,
+                "maximum_seconds": 0.163818,
+                "result": [
+                    {
+                        "records": 250000,
+                        "order_value": "9756696125.33",
+                        "order_id_checksum": 31250125000
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#1207), sum(order_id#1203L)], output=[records#1220L, order_value#1222, order_id_checksum#1224L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1882]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1207), partial_sum(order_id#1203L)], output=[count#1241L, sum#1242, isEmpty#1243, sum#1244L])\n            +- *(1) ColumnarToRow\n               +- FileScan parquet [order_id#1203L,total_amount#1207] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#1207), sum(order_id#1203L)], output=[records#1220L, order_value#1222, order_id_checksum#1224L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1869]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1207), partial_sum(order_id#1203L)], output=[count#1241L, sum#1242, isEmpty#1243, sum#1244L])\n         +- FileScan parquet [order_id#1203L,total_amount#1207] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n"
+            },
+            "speedup": 2.7833,
+            "time_reduction_percent": 64.0715,
+            "faster": true,
+            "result_verified": true,
+            "classification": "improved"
+        },
+        "yearly_compaction": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.463996,
+                    0.397811,
+                    0.405043
+                ],
+                "median_seconds": 0.405043,
+                "minimum_seconds": 0.397811,
+                "maximum_seconds": 0.463996,
+                "result": [
+                    {
+                        "records": 250000,
+                        "order_value": "9756696125.33",
+                        "order_id_checksum": 31250125000
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#1015), sum(order_id#1011L)], output=[records#1028L, order_value#1030, order_id_checksum#1032L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1732]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1015), partial_sum(order_id#1011L)], output=[count#1049L, sum#1050, isEmpty#1051, sum#1052L])\n            +- *(1) Project [order_id#1011L, total_amount#1015]\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [order_id#1011L,total_amount#1015,order_year#1017,order_month#1018] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#1015), sum(order_id#1011L)], output=[records#1028L, order_value#1030, order_id_checksum#1032L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1715]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1015), partial_sum(order_id#1011L)], output=[count#1049L, sum#1050, isEmpty#1051, sum#1052L])\n         +- Project [order_id#1011L, total_amount#1015]\n            +- FileScan parquet [order_id#1011L,total_amount#1015,order_year#1017,order_month#1018] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.163862,
+                    0.161882,
+                    0.157634
+                ],
+                "median_seconds": 0.161882,
+                "minimum_seconds": 0.157634,
+                "maximum_seconds": 0.163862,
+                "result": [
+                    {
+                        "records": 250000,
+                        "order_value": "9756696125.33",
+                        "order_id_checksum": 31250125000
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#1399), sum(order_id#1395L)], output=[records#1412L, order_value#1414, order_id_checksum#1416L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2060]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1399), partial_sum(order_id#1395L)], output=[count#1433L, sum#1434, isEmpty#1435, sum#1436L])\n            +- *(1) Project [order_id#1395L, total_amount#1399]\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [order_id#1395L,total_amount#1399,order_year#1402] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#1399), sum(order_id#1395L)], output=[records#1412L, order_value#1414, order_id_checksum#1416L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2043]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1399), partial_sum(order_id#1395L)], output=[count#1433L, sum#1434, isEmpty#1435, sum#1436L])\n         +- Project [order_id#1395L, total_amount#1399]\n            +- FileScan parquet [order_id#1395L,total_amount#1399,order_year#1402] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n"
+            },
+            "speedup": 2.5021,
+            "time_reduction_percent": 60.0334,
+            "faster": true,
+            "result_verified": true,
+            "classification": "improved"
+        },
+        "column_pruning": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.490774,
+                    0.446642,
+                    0.425921
+                ],
+                "median_seconds": 0.446642,
+                "minimum_seconds": 0.425921,
+                "maximum_seconds": 0.490774,
+                "result": [
+                    {
+                        "records": 250000,
+                        "order_value": "9756696125.33",
+                        "serialized_characters": 45432575
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#1591), sum(length(to_json(struct(order_id, order_id#1587L, customer_id, customer_id#1588L, order_date, order_date#1589, status, status#1590, total_amount, total_amount#1591, order_day, order_day#1592, order_year, order_year#1593, order_month, order_month#1594), Some(UTC))))], output=[records#1604L, order_value#1606, serialized_characters#1608L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2201]\n         +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1591), partial_sum(length(to_json(struct(order_id, order_id#1587L, customer_id, customer_id#1588L, order_date, order_date#1589, status, status#1590, total_amount, total_amount#1591, order_day, order_day#1592, order_year, order_year#1593, order_month, order_month#1594), Some(UTC))))], output=[count#1625L, sum#1626, isEmpty#1627, sum#1628L])\n            +- *(1) ColumnarToRow\n               +- FileScan parquet [order_id#1587L,customer_id#1588L,order_date#1589,status#1590,total_amount#1591,order_day#1592,order_year#1593,order_month#1594] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,customer_id:bigint,order_date:timestamp,status:string,total_amount:decimal...\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#1591), sum(length(to_json(struct(order_id, order_id#1587L, customer_id, customer_id#1588L, order_date, order_date#1589, status, status#1590, total_amount, total_amount#1591, order_day, order_day#1592, order_year, order_year#1593, order_month, order_month#1594), Some(UTC))))], output=[records#1604L, order_value#1606, serialized_characters#1608L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2188]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1591), partial_sum(length(to_json(struct(order_id, order_id#1587L, customer_id, customer_id#1588L, order_date, order_date#1589, status, status#1590, total_amount, total_amount#1591, order_day, order_day#1592, order_year, order_year#1593, order_month, order_month#1594), Some(UTC))))], output=[count#1625L, sum#1626, isEmpty#1627, sum#1628L])\n         +- FileScan parquet [order_id#1587L,customer_id#1588L,order_date#1589,status#1590,total_amount#1591,order_day#1592,order_year#1593,order_month#1594] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,customer_id:bigint,order_date:timestamp,status:string,total_amount:decimal...\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.224501,
+                    0.206754,
+                    0.215883
+                ],
+                "median_seconds": 0.215883,
+                "minimum_seconds": 0.206754,
+                "maximum_seconds": 0.224501,
+                "result": [
+                    {
+                        "records": 250000,
+                        "order_value": "9756696125.33",
+                        "serialized_characters": 10568162
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#1783), sum(length(to_json(struct(order_id, order_id#1779L, total_amount, total_amount#1783), Some(UTC))))], output=[records#1796L, order_value#1798, serialized_characters#1800L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2337]\n         +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1783), partial_sum(length(to_json(struct(order_id, order_id#1779L, total_amount, total_amount#1783), Some(UTC))))], output=[count#1817L, sum#1818, isEmpty#1819, sum#1820L])\n            +- *(1) ColumnarToRow\n               +- FileScan parquet [order_id#1779L,total_amount#1783] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#1783), sum(length(to_json(struct(order_id, order_id#1779L, total_amount, total_amount#1783), Some(UTC))))], output=[records#1796L, order_value#1798, serialized_characters#1800L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2324]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1783), partial_sum(length(to_json(struct(order_id, order_id#1779L, total_amount, total_amount#1783), Some(UTC))))], output=[count#1817L, sum#1818, isEmpty#1819, sum#1820L])\n         +- FileScan parquet [order_id#1779L,total_amount#1783] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n"
+            },
+            "result_verified": true,
+            "equivalent_business_totals": true,
+            "identical_workload": false,
+            "note": "Projection and serialization comparison; not an isolated column-read benchmark."
+        },
+        "predicate_pushdown": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.154962,
+                    0.13953,
+                    0.149216
+                ],
+                "median_seconds": 0.149216,
+                "minimum_seconds": 0.13953,
+                "maximum_seconds": 0.154962,
+                "result": [
+                    {
+                        "records": 54983,
+                        "order_value": "6867385415.28",
+                        "order_id_checksum": 6871263833
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#1975), sum(order_id#1971L)], output=[records#1989L, order_value#1991, order_id_checksum#1993L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2528]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1975), partial_sum(order_id#1971L)], output=[count#2009L, sum#2010, isEmpty#2011, sum#2012L])\n            +- *(1) Filter (isnotnull(total_amount#1975) AND (total_amount#1975 > 50000.00))\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [order_id#1971L,total_amount#1975] Batched: true, DataFilters: [isnotnull(total_amount#1975), (total_amount#1975 > 50000.00)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [IsNotNull(total_amount), GreaterThan(total_amount,50000.00)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#1975), sum(order_id#1971L)], output=[records#1989L, order_value#1991, order_id_checksum#1993L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2511]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#1975), partial_sum(order_id#1971L)], output=[count#2009L, sum#2010, isEmpty#2011, sum#2012L])\n         +- Filter (isnotnull(total_amount#1975) AND (total_amount#1975 > 50000.00))\n            +- FileScan parquet [order_id#1971L,total_amount#1975] Batched: true, DataFilters: [isnotnull(total_amount#1975), (total_amount#1975 > 50000.00)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [IsNotNull(total_amount), GreaterThan(total_amount,50000.00)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.168843,
+                    0.165968,
+                    0.151098
+                ],
+                "median_seconds": 0.165968,
+                "minimum_seconds": 0.151098,
+                "maximum_seconds": 0.168843,
+                "result": [
+                    {
+                        "records": 54983,
+                        "order_value": "6867385415.28",
+                        "order_id_checksum": 6871263833
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#2167), sum(order_id#2163L)], output=[records#2181L, order_value#2183, order_id_checksum#2185L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2724]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#2167), partial_sum(order_id#2163L)], output=[count#2201L, sum#2202, isEmpty#2203, sum#2204L])\n            +- *(1) Filter (isnotnull(total_amount#2167) AND (total_amount#2167 > 50000.00))\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [order_id#2163L,total_amount#2167] Batched: true, DataFilters: [isnotnull(total_amount#2167), (total_amount#2167 > 50000.00)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [IsNotNull(total_amount), GreaterThan(total_amount,50000.00)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#2167), sum(order_id#2163L)], output=[records#2181L, order_value#2183, order_id_checksum#2185L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=2707]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#2167), partial_sum(order_id#2163L)], output=[count#2201L, sum#2202, isEmpty#2203, sum#2204L])\n         +- Filter (isnotnull(total_amount#2167) AND (total_amount#2167 > 50000.00))\n            +- FileScan parquet [order_id#2163L,total_amount#2167] Batched: true, DataFilters: [isnotnull(total_amount#2167), (total_amount#2167 > 50000.00)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/2..., PartitionFilters: [], PushedFilters: [IsNotNull(total_amount), GreaterThan(total_amount,50000.00)], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n"
+            },
+            "speedup": 0.8991,
+            "time_reduction_percent": -11.2267,
+            "faster": false,
+            "result_verified": true,
+            "classification": "regressed"
+        },
+        "broadcast_join": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.524854,
+                    0.507097,
+                    0.488383
+                ],
+                "median_seconds": 0.507097,
+                "minimum_seconds": 0.488383,
+                "maximum_seconds": 0.524854,
+                "result": [
+                    {
+                        "records": 76472,
+                        "item_value": "6374647754.32",
+                        "units": 152910
+                    }
+                ],
+                "physical_plan": "*(6) HashAggregate(keys=[], functions=[count(1), sum(line_total#2402), sum(quantity#2400)], output=[records#2433L, item_value#2435, units#2437L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3187]\n   +- *(5) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(line_total#2402), partial_sum(quantity#2400)], output=[count#2452L, sum#2453, isEmpty#2454, sum#2455L])\n      +- *(5) Project [quantity#2400, line_total#2402]\n         +- *(5) SortMergeJoin [product_id#2399L], [product_id#2409L], Inner\n            :- *(2) Sort [product_id#2399L ASC NULLS FIRST], false, 0\n            :  +- Exchange hashpartitioning(product_id#2399L, 8), ENSURE_REQUIREMENTS, [plan_id=3168]\n            :     +- *(1) Filter isnotnull(product_id#2399L)\n            :        +- *(1) ColumnarToRow\n            :           +- FileScan parquet [product_id#2399L,quantity#2400,line_total#2402] Batched: true, DataFilters: [isnotnull(product_id#2399L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [IsNotNull(product_id)], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n            +- *(4) Sort [product_id#2409L ASC NULLS FIRST], false, 0\n               +- Exchange hashpartitioning(product_id#2409L, 8), ENSURE_REQUIREMENTS, [plan_id=3178]\n                  +- *(3) Project [product_id#2409L]\n                     +- *(3) Filter ((isnotnull(category#2411) AND (category#2411 = Electronics)) AND isnotnull(product_id#2409L))\n                        +- *(3) ColumnarToRow\n                           +- FileScan parquet [product_id#2409L,category#2411] Batched: true, DataFilters: [isnotnull(category#2411), (category#2411 = Electronics), isnotnull(product_id#2409L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [IsNotNull(category), EqualTo(category,Electronics), IsNotNull(product_id)], ReadSchema: struct<product_id:bigint,category:string>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.345167,
+                    0.286768,
+                    0.278113
+                ],
+                "median_seconds": 0.286768,
+                "minimum_seconds": 0.278113,
+                "maximum_seconds": 0.345167,
+                "result": [
+                    {
+                        "records": 76472,
+                        "item_value": "6374647754.32",
+                        "units": 152910
+                    }
+                ],
+                "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(line_total#2650), sum(quantity#2648)], output=[records#2681L, item_value#2683, units#2685L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3572]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(line_total#2650), partial_sum(quantity#2648)], output=[count#2700L, sum#2701, isEmpty#2702, sum#2703L])\n      +- *(2) Project [quantity#2648, line_total#2650]\n         +- *(2) BroadcastHashJoin [product_id#2647L], [product_id#2657L], Inner, BuildRight, false\n            :- *(2) Filter isnotnull(product_id#2647L)\n            :  +- *(2) ColumnarToRow\n            :     +- FileScan parquet [product_id#2647L,quantity#2648,line_total#2650] Batched: true, DataFilters: [isnotnull(product_id#2647L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [IsNotNull(product_id)], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n            +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=3566]\n               +- *(1) Project [product_id#2657L]\n                  +- *(1) Filter ((isnotnull(category#2659) AND (category#2659 = Electronics)) AND isnotnull(product_id#2657L))\n                     +- *(1) ColumnarToRow\n                        +- FileScan parquet [product_id#2657L,category#2659] Batched: true, DataFilters: [isnotnull(category#2659), (category#2659 = Electronics), isnotnull(product_id#2657L)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [IsNotNull(category), EqualTo(category,Electronics), IsNotNull(product_id)], ReadSchema: struct<product_id:bigint,category:string>\n"
+            },
+            "speedup": 1.7683,
+            "time_reduction_percent": 43.4491,
+            "faster": true,
+            "result_verified": true,
+            "classification": "improved"
+        },
+        "shuffle_8_vs_2": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.279975,
+                    0.279043,
+                    0.263339
+                ],
+                "median_seconds": 0.279043,
+                "minimum_seconds": 0.263339,
+                "maximum_seconds": 0.279975,
+                "result": [
+                    {
+                        "products": 5000,
+                        "units": 1249109,
+                        "value": "9756696125.33",
+                        "maximum_units": 347
+                    }
+                ],
+                "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(units#3496L), sum(value#3498), max(units#3496L)], output=[products#3504L, units#3506L, value#3508, maximum_units#3510L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4276]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#3496L), partial_sum(value#3498), partial_max(units#3496L)], output=[count#3523L, sum#3524L, sum#3525, isEmpty#3526, max#3527L])\n      +- *(2) HashAggregate(keys=[product_id#3479L], functions=[sum(quantity#3480), sum(line_total#3482)], output=[units#3496L, value#3498])\n         +- Exchange hashpartitioning(product_id#3479L, 8), ENSURE_REQUIREMENTS, [plan_id=4271]\n            +- *(1) HashAggregate(keys=[product_id#3479L], functions=[partial_sum(quantity#3480), partial_sum(line_total#3482)], output=[product_id#3479L, sum#3531L, sum#3532, isEmpty#3533])\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [product_id#3479L,quantity#3480,line_total#3482] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.252439,
+                    0.25397,
+                    0.251737
+                ],
+                "median_seconds": 0.252439,
+                "minimum_seconds": 0.251737,
+                "maximum_seconds": 0.25397,
+                "result": [
+                    {
+                        "products": 5000,
+                        "units": 1249109,
+                        "value": "9756696125.33",
+                        "maximum_units": 347
+                    }
+                ],
+                "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(units#2936L), sum(value#2938), max(units#2936L)], output=[products#2944L, units#2946L, value#2948, maximum_units#2950L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=3812]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#2936L), partial_sum(value#2938), partial_max(units#2936L)], output=[count#2963L, sum#2964L, sum#2965, isEmpty#2966, max#2967L])\n      +- *(2) HashAggregate(keys=[product_id#2919L], functions=[sum(quantity#2920), sum(line_total#2922)], output=[units#2936L, value#2938])\n         +- Exchange hashpartitioning(product_id#2919L, 2), ENSURE_REQUIREMENTS, [plan_id=3807]\n            +- *(1) HashAggregate(keys=[product_id#2919L], functions=[partial_sum(quantity#2920), partial_sum(line_total#2922)], output=[product_id#2919L, sum#2971L, sum#2972, isEmpty#2973])\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [product_id#2919L,quantity#2920,line_total#2922] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+            },
+            "speedup": 1.1054,
+            "time_reduction_percent": 9.534,
+            "faster": true,
+            "result_verified": true,
+            "classification": "improved"
+        },
+        "shuffle_8_vs_4": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.279975,
+                    0.279043,
+                    0.263339
+                ],
+                "median_seconds": 0.279043,
+                "minimum_seconds": 0.263339,
+                "maximum_seconds": 0.279975,
+                "result": [
+                    {
+                        "products": 5000,
+                        "units": 1249109,
+                        "value": "9756696125.33",
+                        "maximum_units": 347
+                    }
+                ],
+                "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(units#3496L), sum(value#3498), max(units#3496L)], output=[products#3504L, units#3506L, value#3508, maximum_units#3510L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4276]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#3496L), partial_sum(value#3498), partial_max(units#3496L)], output=[count#3523L, sum#3524L, sum#3525, isEmpty#3526, max#3527L])\n      +- *(2) HashAggregate(keys=[product_id#3479L], functions=[sum(quantity#3480), sum(line_total#3482)], output=[units#3496L, value#3498])\n         +- Exchange hashpartitioning(product_id#3479L, 8), ENSURE_REQUIREMENTS, [plan_id=4271]\n            +- *(1) HashAggregate(keys=[product_id#3479L], functions=[partial_sum(quantity#3480), partial_sum(line_total#3482)], output=[product_id#3479L, sum#3531L, sum#3532, isEmpty#3533])\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [product_id#3479L,quantity#3480,line_total#3482] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.263184,
+                    0.243814,
+                    0.250612
+                ],
+                "median_seconds": 0.250612,
+                "minimum_seconds": 0.243814,
+                "maximum_seconds": 0.263184,
+                "result": [
+                    {
+                        "products": 5000,
+                        "units": 1249109,
+                        "value": "9756696125.33",
+                        "maximum_units": 347
+                    }
+                ],
+                "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(units#3216L), sum(value#3218), max(units#3216L)], output=[products#3224L, units#3226L, value#3228, maximum_units#3230L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4044]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#3216L), partial_sum(value#3218), partial_max(units#3216L)], output=[count#3243L, sum#3244L, sum#3245, isEmpty#3246, max#3247L])\n      +- *(2) HashAggregate(keys=[product_id#3199L], functions=[sum(quantity#3200), sum(line_total#3202)], output=[units#3216L, value#3218])\n         +- Exchange hashpartitioning(product_id#3199L, 4), ENSURE_REQUIREMENTS, [plan_id=4039]\n            +- *(1) HashAggregate(keys=[product_id#3199L], functions=[partial_sum(quantity#3200), partial_sum(line_total#3202)], output=[product_id#3199L, sum#3251L, sum#3252, isEmpty#3253])\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [product_id#3199L,quantity#3200,line_total#3202] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+            },
+            "speedup": 1.1134,
+            "time_reduction_percent": 10.1888,
+            "faster": true,
+            "result_verified": true,
+            "classification": "improved"
+        },
+        "shuffle_8_vs_16": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.279975,
+                    0.279043,
+                    0.263339
+                ],
+                "median_seconds": 0.279043,
+                "minimum_seconds": 0.263339,
+                "maximum_seconds": 0.279975,
+                "result": [
+                    {
+                        "products": 5000,
+                        "units": 1249109,
+                        "value": "9756696125.33",
+                        "maximum_units": 347
+                    }
+                ],
+                "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(units#3496L), sum(value#3498), max(units#3496L)], output=[products#3504L, units#3506L, value#3508, maximum_units#3510L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4276]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#3496L), partial_sum(value#3498), partial_max(units#3496L)], output=[count#3523L, sum#3524L, sum#3525, isEmpty#3526, max#3527L])\n      +- *(2) HashAggregate(keys=[product_id#3479L], functions=[sum(quantity#3480), sum(line_total#3482)], output=[units#3496L, value#3498])\n         +- Exchange hashpartitioning(product_id#3479L, 8), ENSURE_REQUIREMENTS, [plan_id=4271]\n            +- *(1) HashAggregate(keys=[product_id#3479L], functions=[partial_sum(quantity#3480), partial_sum(line_total#3482)], output=[product_id#3479L, sum#3531L, sum#3532, isEmpty#3533])\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [product_id#3479L,quantity#3480,line_total#3482] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.320558,
+                    0.322537,
+                    0.342009
+                ],
+                "median_seconds": 0.322537,
+                "minimum_seconds": 0.320558,
+                "maximum_seconds": 0.342009,
+                "result": [
+                    {
+                        "products": 5000,
+                        "units": 1249109,
+                        "value": "9756696125.33",
+                        "maximum_units": 347
+                    }
+                ],
+                "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(units#3776L), sum(value#3778), max(units#3776L)], output=[products#3784L, units#3786L, value#3788, maximum_units#3790L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4508]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#3776L), partial_sum(value#3778), partial_max(units#3776L)], output=[count#3803L, sum#3804L, sum#3805, isEmpty#3806, max#3807L])\n      +- *(2) HashAggregate(keys=[product_id#3759L], functions=[sum(quantity#3760), sum(line_total#3762)], output=[units#3776L, value#3778])\n         +- Exchange hashpartitioning(product_id#3759L, 16), ENSURE_REQUIREMENTS, [plan_id=4503]\n            +- *(1) HashAggregate(keys=[product_id#3759L], functions=[partial_sum(quantity#3760), partial_sum(line_total#3762)], output=[product_id#3759L, sum#3811L, sum#3812, isEmpty#3813])\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [product_id#3759L,quantity#3760,line_total#3762] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+            },
+            "speedup": 0.8652,
+            "time_reduction_percent": -15.5868,
+            "faster": false,
+            "result_verified": true,
+            "classification": "regressed"
+        },
+        "adaptive_query_execution": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.274366,
+                    0.274625,
+                    0.286541
+                ],
+                "median_seconds": 0.274625,
+                "minimum_seconds": 0.274366,
+                "maximum_seconds": 0.286541,
+                "result": [
+                    {
+                        "products": 5000,
+                        "units": 1249109,
+                        "value": "9756696125.33",
+                        "maximum_units": 347
+                    }
+                ],
+                "physical_plan": "*(3) HashAggregate(keys=[], functions=[count(1), sum(units#4056L), sum(value#4058), max(units#4056L)], output=[products#4064L, units#4066L, value#4068, maximum_units#4070L])\n+- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=4740]\n   +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#4056L), partial_sum(value#4058), partial_max(units#4056L)], output=[count#4083L, sum#4084L, sum#4085, isEmpty#4086, max#4087L])\n      +- *(2) HashAggregate(keys=[product_id#4039L], functions=[sum(quantity#4040), sum(line_total#4042)], output=[units#4056L, value#4058])\n         +- Exchange hashpartitioning(product_id#4039L, 8), ENSURE_REQUIREMENTS, [plan_id=4735]\n            +- *(1) HashAggregate(keys=[product_id#4039L], functions=[partial_sum(quantity#4040), partial_sum(line_total#4042)], output=[product_id#4039L, sum#4091L, sum#4092, isEmpty#4093])\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [product_id#4039L,quantity#4040,line_total#4042] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.260514,
+                    0.262424,
+                    0.250833
+                ],
+                "median_seconds": 0.260514,
+                "minimum_seconds": 0.250833,
+                "maximum_seconds": 0.262424,
+                "result": [
+                    {
+                        "products": 5000,
+                        "units": 1249109,
+                        "value": "9756696125.33",
+                        "maximum_units": 347
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(3) HashAggregate(keys=[], functions=[count(1), sum(units#4369L), sum(value#4371), max(units#4369L)], output=[products#4377L, units#4379L, value#4381, maximum_units#4383L])\n   +- ShuffleQueryStage 1\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=5104]\n         +- *(2) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#4369L), partial_sum(value#4371), partial_max(units#4369L)], output=[count#4396L, sum#4397L, sum#4398, isEmpty#4399, max#4400L])\n            +- *(2) HashAggregate(keys=[product_id#4352L], functions=[sum(quantity#4353), sum(line_total#4355)], output=[units#4369L, value#4371])\n               +- AQEShuffleRead coalesced\n                  +- ShuffleQueryStage 0\n                     +- Exchange hashpartitioning(product_id#4352L, 8), ENSURE_REQUIREMENTS, [plan_id=5070]\n                        +- *(1) HashAggregate(keys=[product_id#4352L], functions=[partial_sum(quantity#4353), partial_sum(line_total#4355)], output=[product_id#4352L, sum#4404L, sum#4405, isEmpty#4406])\n                           +- *(1) ColumnarToRow\n                              +- FileScan parquet [product_id#4352L,quantity#4353,line_total#4355] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(units#4369L), sum(value#4371), max(units#4369L)], output=[products#4377L, units#4379L, value#4381, maximum_units#4383L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=5051]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(units#4369L), partial_sum(value#4371), partial_max(units#4369L)], output=[count#4396L, sum#4397L, sum#4398, isEmpty#4399, max#4400L])\n         +- HashAggregate(keys=[product_id#4352L], functions=[sum(quantity#4353), sum(line_total#4355)], output=[units#4369L, value#4371])\n            +- Exchange hashpartitioning(product_id#4352L, 8), ENSURE_REQUIREMENTS, [plan_id=5047]\n               +- HashAggregate(keys=[product_id#4352L], functions=[partial_sum(quantity#4353), partial_sum(line_total#4355)], output=[product_id#4352L, sum#4404L, sum#4405, isEmpty#4406])\n                  +- FileScan parquet [product_id#4352L,quantity#4353,line_total#4355] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<product_id:bigint,quantity:int,line_total:decimal(28,2)>\n"
+            },
+            "speedup": 1.0542,
+            "time_reduction_percent": 5.1383,
+            "faster": true,
+            "result_verified": true,
+            "classification": "improved"
+        },
+        "cache_repeated_queries": {
+            "baseline": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.364948,
+                    0.378959,
+                    0.365547
+                ],
+                "median_seconds": 0.365547,
+                "minimum_seconds": 0.364948,
+                "maximum_seconds": 0.378959,
+                "result": [
+                    {
+                        "records": 250000,
+                        "order_value": "9756696125.33",
+                        "order_id_checksum": 31250125000
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#4579), sum(order_id#4575L)], output=[records#4592L, order_value#4594, order_id_checksum#4596L])\n   +- ShuffleQueryStage 0\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=5284]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#4579), partial_sum(order_id#4575L)], output=[count#4613L, sum#4614, isEmpty#4615, sum#4616L])\n            +- *(1) Project [order_id#4575L, total_amount#4579]\n               +- *(1) ColumnarToRow\n                  +- FileScan parquet [order_id#4575L,total_amount#4579,order_year#4581,order_month#4582] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#4579), sum(order_id#4575L)], output=[records#4592L, order_value#4594, order_id_checksum#4596L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=5267]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#4579), partial_sum(order_id#4575L)], output=[count#4613L, sum#4614, isEmpty#4615, sum#4616L])\n         +- Project [order_id#4575L, total_amount#4579]\n            +- FileScan parquet [order_id#4575L,total_amount#4579,order_year#4581,order_month#4582] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,total_amount:decimal(18,2)>\n"
+            },
+            "candidate": {
+                "runs": 3,
+                "samples_seconds": [
+                    0.08781,
+                    0.076806,
+                    0.086208
+                ],
+                "median_seconds": 0.086208,
+                "minimum_seconds": 0.076806,
+                "maximum_seconds": 0.08781,
+                "result": [
+                    {
+                        "records": 250000,
+                        "order_value": "9756696125.33",
+                        "order_id_checksum": 31250125000
+                    }
+                ],
+                "physical_plan": "AdaptiveSparkPlan isFinalPlan=true\n+- == Final Plan ==\n   *(2) HashAggregate(keys=[], functions=[count(1), sum(total_amount#4627), sum(order_id#4623L)], output=[records#5596L, order_value#5598, order_id_checksum#5600L])\n   +- ShuffleQueryStage 1\n      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=5525]\n         +- *(1) HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#4627), partial_sum(order_id#4623L)], output=[count#5736L, sum#5737, isEmpty#5738, sum#5739L])\n            +- TableCacheQueryStage 0\n               +- InMemoryTableScan [order_id#4623L, total_amount#4627]\n                     +- InMemoryRelation [order_id#4623L, customer_id#4624L, order_date#4625, status#4626, total_amount#4627, order_day#4628, order_year#4629, order_month#4630], StorageLevel(disk, memory, 1 replicas)\n                           +- *(1) ColumnarToRow\n                              +- FileScan parquet [order_id#4623L,customer_id#4624L,order_date#4625,status#4626,total_amount#4627,order_day#4628,order_year#4629,order_month#4630] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,customer_id:bigint,order_date:timestamp,status:string,total_amount:decimal...\n+- == Initial Plan ==\n   HashAggregate(keys=[], functions=[count(1), sum(total_amount#4627), sum(order_id#4623L)], output=[records#5596L, order_value#5598, order_id_checksum#5600L])\n   +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=5501]\n      +- HashAggregate(keys=[], functions=[partial_count(1), partial_sum(total_amount#4627), partial_sum(order_id#4623L)], output=[count#5736L, sum#5737, isEmpty#5738, sum#5739L])\n         +- InMemoryTableScan [order_id#4623L, total_amount#4627]\n               +- InMemoryRelation [order_id#4623L, customer_id#4624L, order_date#4625, status#4626, total_amount#4627, order_day#4628, order_year#4629, order_month#4630], StorageLevel(disk, memory, 1 replicas)\n                     +- *(1) ColumnarToRow\n                        +- FileScan parquet [order_id#4623L,customer_id#4624L,order_date#4625,status#4626,total_amount#4627,order_day#4628,order_year#4629,order_month#4630] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<order_id:bigint,customer_id:bigint,order_date:timestamp,status:string,total_amount:decimal...\n"
+            },
+            "speedup": 4.2403,
+            "time_reduction_percent": 76.4167,
+            "faster": true,
+            "result_verified": true,
+            "classification": "improved",
+            "cache_materialization_seconds": 0.829907,
+            "estimated_break_even_queries": 3
+        }
+    },
+    "destination_uri": "s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T161420Z-cb5331d8",
+    "manifest_uri": "s3a://nexus-silver/benchmarks/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T161420Z-cb5331d8/manifest.json",
+    "execution_seconds": 43.5702,
+    "created_at": "2026-12-16T16:15:00.665542+00:00"
+}

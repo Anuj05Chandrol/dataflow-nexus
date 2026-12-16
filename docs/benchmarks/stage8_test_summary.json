@@ -1,0 +1,15 @@
+{
+    "status":  "passed",
+    "unit_tests":  280,
+    "unit_failures":  0,
+    "unit_errors":  0,
+    "unit_skipped":  0,
+    "integration_tests":  47,
+    "integration_failures":  0,
+    "integration_errors":  0,
+    "integration_skipped":  0,
+    "created_at":  "2026-12-16T16:50:57.3099481Z",
+    "total_tests":  327,
+    "host_unit_coverage_percent":  33.07,
+    "coverage_scope":  "Host unit tests only; excludes distributed integration coverage."
+}
