@@ -1,0 +1,390 @@
+{
+    "status": "passed",
+    "total_datasets": 9,
+    "total_gold_records": 31181,
+    "total_parquet_files": 10,
+    "total_parquet_bytes": 730321,
+    "total_size_mib": 0.6965,
+    "execution_seconds": 35.8952,
+    "format": "parquet",
+    "compression": "snappy",
+    "roundtrip_verified": true,
+    "reconciliation": {
+        "status": "passed",
+        "total_checks": 27,
+        "passed_checks": 27,
+        "failed_checks": 0,
+        "checks": {
+            "daily_sales.order_value": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "daily_sales.order_count": {
+                "actual": "250000.00",
+                "expected": "250000",
+                "passed": true
+            },
+            "monthly_sales.order_value": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "monthly_sales.order_count": {
+                "actual": "250000.00",
+                "expected": "250000",
+                "passed": true
+            },
+            "city_performance.order_value": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "city_performance.order_count": {
+                "actual": "250000.00",
+                "expected": "250000",
+                "passed": true
+            },
+            "order_status_summary.order_value": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "order_status_summary.order_count": {
+                "actual": "250000.00",
+                "expected": "250000",
+                "passed": true
+            },
+            "product_performance.item_value": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "product_performance.line_count": {
+                "actual": "624412.00",
+                "expected": "624412",
+                "passed": true
+            },
+            "category_performance.item_value": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "category_performance.line_count": {
+                "actual": "624412.00",
+                "expected": "624412",
+                "passed": true
+            },
+            "customer_analytics.order_value": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "customer_analytics.order_count": {
+                "actual": "250000.00",
+                "expected": "250000",
+                "passed": true
+            },
+            "customer_analytics.customer_count": {
+                "actual": "25000",
+                "expected": "25000",
+                "passed": true
+            },
+            "product_performance.product_count": {
+                "actual": "5000",
+                "expected": "5000",
+                "passed": true
+            },
+            "payment_analytics.payment_value": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "payment_analytics.payment_count": {
+                "actual": "250000.00",
+                "expected": "250000",
+                "passed": true
+            },
+            "silver.orders_vs_items": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "business_kpis.order_value": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "business_kpis.item_value": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "business_kpis.payment_value": {
+                "actual": "9756696125.33",
+                "expected": "9756696125.33",
+                "passed": true
+            },
+            "business_kpis.order_count": {
+                "actual": "250000",
+                "expected": "250000",
+                "passed": true
+            },
+            "business_kpis.customer_count": {
+                "actual": "25000",
+                "expected": "25000",
+                "passed": true
+            },
+            "business_kpis.product_count": {
+                "actual": "5000",
+                "expected": "5000",
+                "passed": true
+            },
+            "business_kpis.payment_count": {
+                "actual": "250000",
+                "expected": "250000",
+                "passed": true
+            },
+            "business_kpis.order_line_count": {
+                "actual": "624412",
+                "expected": "624412",
+                "passed": true
+            }
+        }
+    },
+    "business_kpis": {
+        "total_orders": 250000,
+        "active_customers": 24997,
+        "gross_order_value": "9756696125.33",
+        "average_order_value": "39026.78",
+        "first_order_date": "2023-01-01",
+        "last_order_date": "2025-12-31",
+        "total_customers": 25000,
+        "total_products": 5000,
+        "total_inventory_value": "9732766659.15",
+        "total_order_lines": 624412,
+        "total_units_ordered": 1249109,
+        "gross_item_value": "9756696125.33",
+        "total_payments": 250000,
+        "total_payment_value": "9756696125.33"
+    },
+    "datasets": {
+        "daily_sales": {
+            "status": "passed",
+            "records": 1096,
+            "missing_records": 0,
+            "extra_records": 0,
+            "schema": {
+                "order_day": "date",
+                "order_count": "bigint",
+                "unique_customers": "bigint",
+                "gross_order_value": "decimal(38,2)",
+                "average_order_value": "decimal(28,2)"
+            },
+            "destination": "s3a://nexus-gold/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/20261216T153912Z-02ecd689/daily_sales",
+            "grain": [
+                "order_day"
+            ],
+            "roundtrip_verified": true,
+            "execution_seconds": 6.0922,
+            "parquet_bytes": 23817,
+            "parquet_files": 1
+        },
+        "monthly_sales": {
+            "status": "passed",
+            "records": 36,
+            "missing_records": 0,
+            "extra_records": 0,
+            "schema": {
+                "order_year": "int",
+                "order_month": "int",
+                "order_count": "bigint",
+                "unique_customers": "bigint",
+                "gross_order_value": "decimal(38,2)",
+                "average_order_value": "decimal(28,2)"
+            },
+            "destination": "s3a://nexus-gold/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/20261216T153912Z-02ecd689/monthly_sales",
+            "grain": [
+                "order_year",
+                "order_month"
+            ],
+            "roundtrip_verified": true,
+            "execution_seconds": 3.8712,
+            "parquet_bytes": 2853,
+            "parquet_files": 1
+        },
+        "product_performance": {
+            "status": "passed",
+            "records": 5000,
+            "missing_records": 0,
+            "extra_records": 0,
+            "schema": {
+                "product_id": "bigint",
+                "product_name": "string",
+                "category": "string",
+                "unit_price": "decimal(18,2)",
+                "stock_quantity": "int",
+                "inventory_value": "decimal(28,2)",
+                "units_ordered": "bigint",
+                "order_line_count": "bigint",
+                "order_count": "bigint",
+                "gross_item_value": "decimal(38,2)"
+            },
+            "destination": "s3a://nexus-gold/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/20261216T153912Z-02ecd689/product_performance",
+            "grain": [
+                "product_id"
+            ],
+            "roundtrip_verified": true,
+            "execution_seconds": 4.7875,
+            "parquet_bytes": 172476,
+            "parquet_files": 1
+        },
+        "category_performance": {
+            "status": "passed",
+            "records": 8,
+            "missing_records": 0,
+            "extra_records": 0,
+            "schema": {
+                "category": "string",
+                "products_ordered": "bigint",
+                "units_ordered": "bigint",
+                "order_line_count": "bigint",
+                "order_count": "bigint",
+                "gross_item_value": "decimal(38,2)"
+            },
+            "destination": "s3a://nexus-gold/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/20261216T153912Z-02ecd689/category_performance",
+            "grain": [
+                "category"
+            ],
+            "roundtrip_verified": true,
+            "execution_seconds": 4.0535,
+            "parquet_bytes": 2233,
+            "parquet_files": 1
+        },
+        "customer_analytics": {
+            "status": "passed",
+            "records": 25000,
+            "missing_records": 0,
+            "extra_records": 0,
+            "schema": {
+                "customer_id": "bigint",
+                "city": "string",
+                "order_count": "bigint",
+                "lifetime_order_value": "decimal(38,2)",
+                "average_order_value": "decimal(28,2)",
+                "first_order_date": "date",
+                "last_order_date": "date",
+                "customer_segment": "string"
+            },
+            "destination": "s3a://nexus-gold/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/20261216T153912Z-02ecd689/customer_analytics",
+            "grain": [
+                "customer_id"
+            ],
+            "roundtrip_verified": true,
+            "execution_seconds": 4.0268,
+            "parquet_bytes": 519312,
+            "parquet_files": 2
+        },
+        "city_performance": {
+            "status": "passed",
+            "records": 15,
+            "missing_records": 0,
+            "extra_records": 0,
+            "schema": {
+                "city": "string",
+                "order_count": "bigint",
+                "unique_customers": "bigint",
+                "gross_order_value": "decimal(38,2)"
+            },
+            "destination": "s3a://nexus-gold/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/20261216T153912Z-02ecd689/city_performance",
+            "grain": [
+                "city"
+            ],
+            "roundtrip_verified": true,
+            "execution_seconds": 2.3606,
+            "parquet_bytes": 1748,
+            "parquet_files": 1
+        },
+        "payment_analytics": {
+            "status": "passed",
+            "records": 20,
+            "missing_records": 0,
+            "extra_records": 0,
+            "schema": {
+                "payment_method": "string",
+                "payment_status": "string",
+                "payment_count": "bigint",
+                "order_count": "bigint",
+                "payment_value": "decimal(38,2)"
+            },
+            "destination": "s3a://nexus-gold/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/20261216T153912Z-02ecd689/payment_analytics",
+            "grain": [
+                "payment_method",
+                "payment_status"
+            ],
+            "roundtrip_verified": true,
+            "execution_seconds": 2.3688,
+            "parquet_bytes": 2172,
+            "parquet_files": 1
+        },
+        "order_status_summary": {
+            "status": "passed",
+            "records": 5,
+            "missing_records": 0,
+            "extra_records": 0,
+            "schema": {
+                "status": "string",
+                "order_count": "bigint",
+                "gross_order_value": "decimal(38,2)"
+            },
+            "destination": "s3a://nexus-gold/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/20261216T153912Z-02ecd689/order_status_summary",
+            "grain": [
+                "status"
+            ],
+            "roundtrip_verified": true,
+            "execution_seconds": 2.4186,
+            "parquet_bytes": 1194,
+            "parquet_files": 1
+        },
+        "business_kpis": {
+            "status": "passed",
+            "records": 1,
+            "missing_records": 0,
+            "extra_records": 0,
+            "schema": {
+                "total_orders": "bigint",
+                "active_customers": "bigint",
+                "gross_order_value": "decimal(38,2)",
+                "average_order_value": "decimal(28,2)",
+                "first_order_date": "date",
+                "last_order_date": "date",
+                "total_customers": "bigint",
+                "total_products": "bigint",
+                "total_inventory_value": "decimal(38,2)",
+                "total_order_lines": "bigint",
+                "total_units_ordered": "bigint",
+                "gross_item_value": "decimal(38,2)",
+                "total_payments": "bigint",
+                "total_payment_value": "decimal(38,2)"
+            },
+            "destination": "s3a://nexus-gold/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/20261216T153912Z-02ecd689/business_kpis",
+            "grain": [],
+            "roundtrip_verified": true,
+            "execution_seconds": 2.5673,
+            "parquet_bytes": 4516,
+            "parquet_files": 1
+        }
+    },
+    "workload": "ecommerce-1m",
+    "run_id": "20261216T141426Z-ce0bdd90",
+    "transformation_id": "20261216T153405Z-d2395acf",
+    "analytics_id": "20261216T153912Z-02ecd689",
+    "source_records": 1154412,
+    "source_manifest": "s3a://nexus-silver/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/manifest.json",
+    "destination_uri": "s3a://nexus-gold/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/20261216T153912Z-02ecd689",
+    "manifest_uri": "s3a://nexus-gold/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/20261216T153405Z-d2395acf/20261216T153912Z-02ecd689/manifest.json",
+    "spark_version": "3.5.5",
+    "master": "spark://spark-master:7077",
+    "created_at": "2026-12-16T15:40:00.657677+00:00",
+    "pipeline_seconds_before_manifest": 53.0359
+}

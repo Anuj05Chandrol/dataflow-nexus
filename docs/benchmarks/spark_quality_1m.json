@@ -1,0 +1,448 @@
+{
+    "status": "passed",
+    "workload": "ecommerce-1m",
+    "run_id": "20261216T141426Z-ce0bdd90",
+    "spark_version": "3.5.5",
+    "master": "spark://spark-master:7077",
+    "total_records": 1154412,
+    "total_checks": 81,
+    "passed_checks": 81,
+    "failed_checks": 0,
+    "total_violations": 0,
+    "execution_seconds": 23.0291,
+    "records_per_second": 50128.42,
+    "tables": {
+        "customers": {
+            "records": 25000,
+            "expected_records": 25000,
+            "input_partitions": 1
+        },
+        "products": {
+            "records": 5000,
+            "expected_records": 5000,
+            "input_partitions": 1
+        },
+        "orders": {
+            "records": 250000,
+            "expected_records": 250000,
+            "input_partitions": 4
+        },
+        "order_items": {
+            "records": 624412,
+            "expected_records": 624412,
+            "input_partitions": 5
+        },
+        "payments": {
+            "records": 250000,
+            "expected_records": 250000,
+            "input_partitions": 3
+        }
+    },
+    "checks": [
+        {
+            "check": "customers.record_count",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "customers.missing_customer_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "customers.invalid_customer_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "customers.missing_full_name",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "customers.missing_email",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "customers.missing_city",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "customers.missing_created_at",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "customers.invalid_created_at",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "customers.duplicate_primary_keys",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "customers.nonpositive_primary_keys",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.record_count",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.missing_product_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.invalid_product_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.missing_product_name",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.missing_category",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.missing_unit_price",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.invalid_unit_price",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.missing_stock_quantity",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.invalid_stock_quantity",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.duplicate_primary_keys",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.nonpositive_primary_keys",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.record_count",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.missing_order_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.invalid_order_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.missing_customer_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.invalid_customer_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.missing_order_date",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.invalid_order_date",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.missing_status",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.missing_total_amount",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.invalid_total_amount",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.duplicate_primary_keys",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.nonpositive_primary_keys",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.record_count",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.missing_order_item_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.invalid_order_item_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.missing_order_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.invalid_order_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.missing_product_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.invalid_product_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.missing_quantity",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.invalid_quantity",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.missing_unit_price",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.invalid_unit_price",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.duplicate_primary_keys",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.nonpositive_primary_keys",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.record_count",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.missing_payment_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.invalid_payment_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.missing_order_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.invalid_order_id",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.missing_payment_method",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.missing_payment_status",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.missing_amount",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.invalid_amount",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.duplicate_primary_keys",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.nonpositive_primary_keys",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.customer_id.foreign_key",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.order_id.foreign_key",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.product_id.foreign_key",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.order_id.foreign_key",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "customers.duplicate_emails",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "customers.invalid_email",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.invalid_category",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.invalid_price",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "products.invalid_stock",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.invalid_status",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.invalid_total",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.invalid_quantity",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.invalid_price",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "order_items.duplicate_order_product",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.invalid_method",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.invalid_status",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.invalid_amount",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.before_customer_creation",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.missing_items",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.total_reconciliation",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.payment_cardinality",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "orders.payment_reconciliation",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "payments.order_status_consistency",
+            "violations": 0,
+            "status": "passed"
+        },
+        {
+            "check": "workload.total_record_count",
+            "violations": 0,
+            "status": "passed"
+        }
+    ]
+}

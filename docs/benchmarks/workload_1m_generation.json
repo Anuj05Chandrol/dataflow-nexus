@@ -1,0 +1,99 @@
+{
+    "manifest_version": 1,
+    "workload": "ecommerce-1m",
+    "run_id": "20261216T141426Z-ce0bdd90",
+    "created_at": "2026-12-16T14:14:31.163617+00:00",
+    "data_type": "synthetic",
+    "seed": 42,
+    "parameters": {
+        "customers": 25000,
+        "products": 5000,
+        "orders": 250000
+    },
+    "files": {
+        "customers": {
+            "filename": "customers.csv",
+            "records": 25000,
+            "size_bytes": 1989571,
+            "sha256": "6a9818127b8c0e9ca2bcf0773c8b37683e011372060b922de02558563bb78a5e"
+        },
+        "products": {
+            "filename": "products.csv",
+            "records": 5000,
+            "size_bytes": 253157,
+            "sha256": "6c078266217388e3a70f19f7f33ac20ab4e2fb90551604425b121e19ceea0254"
+        },
+        "orders": {
+            "filename": "orders.csv",
+            "records": 250000,
+            "size_bytes": 14347590,
+            "sha256": "5270eb42ef4f7aa96a0fc486fe60db8f3c6cf74f952900bcb9e3cc1091e1b0c1"
+        },
+        "order_items": {
+            "filename": "order_items.csv",
+            "records": 624412,
+            "size_bytes": 18149511,
+            "sha256": "bd0ab0681b22e4698dbe56257b2e5b49a4156fbad008178d4c68e2873ac49061"
+        },
+        "payments": {
+            "filename": "payments.csv",
+            "records": 250000,
+            "size_bytes": 10566408,
+            "sha256": "616552bdbbdae9c63ab6ef686f5fff154589c1a1d336ff94c06d1ec93db9eb77"
+        }
+    },
+    "total_records": 1154412,
+    "total_bytes": 45306237,
+    "total_size_mib": 43.2074,
+    "generation_seconds": 4.0503,
+    "storage": {
+        "bucket": "nexus-bronze",
+        "prefix": "workloads/ecommerce-1m/20261216T141426Z-ce0bdd90",
+        "s3a_uri": "s3a://nexus-bronze/workloads/ecommerce-1m/20261216T141426Z-ce0bdd90",
+        "verified_files": 5,
+        "files": {
+            "customers": {
+                "object_key": "workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/customers.csv",
+                "size_bytes": 1989571,
+                "sha256": "6a9818127b8c0e9ca2bcf0773c8b37683e011372060b922de02558563bb78a5e",
+                "integrity_verified": true,
+                "upload_seconds": 2.0553,
+                "download_seconds": 2.0514
+            },
+            "products": {
+                "object_key": "workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/products.csv",
+                "size_bytes": 253157,
+                "sha256": "6c078266217388e3a70f19f7f33ac20ab4e2fb90551604425b121e19ceea0254",
+                "integrity_verified": true,
+                "upload_seconds": 2.05,
+                "download_seconds": 2.0667
+            },
+            "orders": {
+                "object_key": "workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/orders.csv",
+                "size_bytes": 14347590,
+                "sha256": "5270eb42ef4f7aa96a0fc486fe60db8f3c6cf74f952900bcb9e3cc1091e1b0c1",
+                "integrity_verified": true,
+                "upload_seconds": 4.303,
+                "download_seconds": 4.1406
+            },
+            "order_items": {
+                "object_key": "workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/order_items.csv",
+                "size_bytes": 18149511,
+                "sha256": "bd0ab0681b22e4698dbe56257b2e5b49a4156fbad008178d4c68e2873ac49061",
+                "integrity_verified": true,
+                "upload_seconds": 4.2623,
+                "download_seconds": 4.1628
+            },
+            "payments": {
+                "object_key": "workloads/ecommerce-1m/20261216T141426Z-ce0bdd90/payments.csv",
+                "size_bytes": 10566408,
+                "sha256": "616552bdbbdae9c63ab6ef686f5fff154589c1a1d336ff94c06d1ec93db9eb77",
+                "integrity_verified": true,
+                "upload_seconds": 4.2925,
+                "download_seconds": 4.095
+            }
+        },
+        "transfer_seconds": 33.6383,
+        "status": "success"
+    }
+}

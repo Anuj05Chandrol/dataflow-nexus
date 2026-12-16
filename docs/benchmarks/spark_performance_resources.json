@@ -1,0 +1,38 @@
+﻿{
+    "status":  "sampled",
+    "total_samples":  55,
+    "peak_observed_combined_mib":  2950,
+    "containers":  [
+                       {
+                           "Container":  "nexus-spark-worker-2",
+                           "Samples":  11,
+                           "PeakObservedMiB":  837,
+                           "AverageObservedMiB":  670.47
+                       },
+                       {
+                           "Container":  "nexus-spark-worker-1",
+                           "Samples":  11,
+                           "PeakObservedMiB":  811.6,
+                           "AverageObservedMiB":  659.76
+                       },
+                       {
+                           "Container":  "nexus-spark-master",
+                           "Samples":  11,
+                           "PeakObservedMiB":  231.9,
+                           "AverageObservedMiB":  225.95
+                       },
+                       {
+                           "Container":  "nexus-minio",
+                           "Samples":  11,
+                           "PeakObservedMiB":  407.2,
+                           "AverageObservedMiB":  280.63
+                       },
+                       {
+                           "Container":  "dataflow-nexus-spark-driver-run-a7e0f8ad0820",
+                           "Samples":  11,
+                           "PeakObservedMiB":  700.3,
+                           "AverageObservedMiB":  543.91
+                       }
+                   ],
+    "sampling_note":  "Periodic Docker stats snapshots; not exact peak memory."
+}
