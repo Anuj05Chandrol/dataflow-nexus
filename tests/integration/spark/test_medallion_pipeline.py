@@ -151,7 +151,7 @@ def test_total_source_records(silver_manifest, silver_frames):
     actual = sum(frame.count() for frame in silver_frames.values())
 
     assert actual == silver_manifest["total_records"]
-    assert actual >= 1_000_000
+    assert actual >= int(os.getenv("NEXUS_MIN_SOURCE_RECORDS", "1000000"))
 
 
 def test_exact_financial_reconciliation(silver_frames):

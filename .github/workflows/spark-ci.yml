@@ -1,0 +1,205 @@
+name: DataFlow Nexus Spark CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spark:
+    name: Distributed Spark Integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Create isolated CI configuration
+        run: |
+          cp .env.example .env
+          python - <<'PY'
+          from pathlib import Path
+
+          path = Path(".env")
+          text = path.read_text()
+
+          text = text.replace(
+              "POSTGRES_PASSWORD=replace_with_local_password",
+              "POSTGRES_PASSWORD=ci_test_password",
+          )
+
+          text = text.replace(
+              "MINIO_ROOT_PASSWORD=replace_with_local_password",
+              "MINIO_ROOT_PASSWORD=ci_storage_test_password",
+          )
+
+          text = text.replace(
+              "APP_ENV=development",
+              "APP_ENV=testing",
+          )
+
+          path.write_text(text)
+          PY
+
+      - name: Run Spark and workload unit tests
+        run: |
+          mkdir -p logs
+          python -m pytest \
+            tests/unit/spark \
+            tests/unit/workloads \
+            --cov=processing.spark \
+            --cov=ingestion.workloads \
+            --cov-report=term-missing \
+            --cov-report=xml:logs/spark-unit-coverage.xml \
+            --junitxml=logs/spark-unit-tests.xml
+
+      - name: Validate Docker configuration
+        run: |
+          docker compose \
+            -f compose.yaml \
+            -f compose.spark.yaml \
+            -f compose.spark-s3.yaml \
+            config --quiet
+
+      - name: Build Spark image
+        run: |
+          docker compose \
+            -f compose.yaml \
+            -f compose.spark.yaml \
+            -f compose.spark-s3.yaml \
+            build
+
+      - name: Start distributed infrastructure
+        run: |
+          docker compose \
+            -f compose.yaml \
+            -f compose.spark.yaml \
+            -f compose.spark-s3.yaml \
+            up -d minio spark-master spark-worker-1 spark-worker-2
+
+      - name: Wait for MinIO and Spark workers
+        run: |
+          python - <<'PY'
+          import json
+          import time
+          from urllib.request import urlopen
+
+          for attempt in range(90):
+              try:
+                  with urlopen(
+                      "http://localhost:9000/minio/health/ready",
+                      timeout=5,
+                  ) as response:
+                      assert response.status == 200
+
+                  with urlopen(
+                      "http://localhost:8080/json/",
+                      timeout=5,
+                  ) as response:
+                      cluster = json.load(response)
+
+                  if (
+                      cluster["status"] == "ALIVE"
+                      and cluster["aliveworkers"] >= 2
+                  ):
+                      print("MinIO and two Spark workers ready.")
+                      break
+              except Exception as error:
+                  print(error)
+
+              time.sleep(2)
+          else:
+              raise RuntimeError("Infrastructure readiness failed.")
+          PY
+
+      - name: Initialize object storage
+        run: python -m scripts.check_object_storage
+
+      - name: Generate and publish CI workload
+        run: |
+          python -m scripts.generate_workload \
+            --name ecommerce-ci \
+            --customers 1000 \
+            --products 250 \
+            --orders 10000 \
+            --seed 42 \
+            --min-records 40000 \
+            --publish
+
+      - name: Prepare S3A connectivity fixtures
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from storage.object_store.uploader import upload_file
+
+          report = json.loads(
+              Path("logs/workload_report.json").read_text()
+          )
+
+          dataset = (
+              Path("data/workloads")
+              / report["workload"]
+              / report["run_id"]
+          )
+
+          for name in ("customers.csv", "orders.csv"):
+              upload_file(
+                  file_path=dataset / name,
+                  bucket="nexus-bronze",
+                  object_key=name,
+              )
+          PY
+
+      - name: Execute distributed medallion pipeline
+        run: bash scripts/ci_spark_pipeline.sh
+
+      - name: Upload Spark engineering reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spark-ci-engineering-reports
+          path: |
+            logs/spark-ci-*
+            logs/spark-unit-*
+            logs/workload_report.json
+          retention-days: 14
+
+      - name: Infrastructure diagnostics
+        if: failure()
+        run: |
+          docker compose \
+            -f compose.yaml \
+            -f compose.spark.yaml \
+            -f compose.spark-s3.yaml \
+            logs --tail=200
+
+      - name: Stop CI infrastructure
+        if: always()
+        run: |
+          docker compose \
+            -f compose.yaml \
+            -f compose.spark.yaml \
+            -f compose.spark-s3.yaml \
+            down -v
